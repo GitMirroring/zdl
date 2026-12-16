@@ -199,6 +199,12 @@ function check_curl {
 }
 
 function download {
+    if url "$url_in_file" &&
+            [[ "$url_in_file" =~ \.m3u8 ]]
+    then
+        force_dler FFMpeg
+    fi
+    
     downwait=6
     if [[ "$downwait_extra" =~ ^[0-9]+$ ]]
     then
